@@ -1,6 +1,6 @@
 # Gerenciamento de Academia
 
-Sistema em C# (Windows Forms) para gerenciar alunos e matrículas de uma academia, feito como trabalho final de Programação I.
+Sistema em C# (Windows Forms) para gerenciar alunos, planos, matrículas e instrutores de uma academia, feito como trabalho final de Programação I.
 
 ## Objetivo
 
@@ -11,11 +11,13 @@ Praticar Programação Orientada a Objetos com uma aplicação funcional, com in
 - Cadastro de alunos (nome, CPF, telefone e objetivo)
 - Objetivo escolhido em uma lista padrão: Aeróbico, Condicionamento físico, Emagrecimento, Hipertrofia, Mobilidade e Reabilitação
 - Escolha do plano (Mensal, Trimestral ou Anual): ao cadastrar, o sistema cria a matrícula do aluno
-- Consulta dos alunos cadastrados em uma lista, com o plano de cada um
+- Cada aluno é vinculado a um instrutor responsável
+- Consulta dos alunos cadastrados em uma lista, com o plano e o instrutor de cada um
 - Tela de listagem em tabela, com filtro e ordenação por objetivo
-- Alteração dos dados do aluno e do plano
+- Alteração dos dados do aluno, do plano e do instrutor
 - Exclusão de alunos com confirmação: a matrícula não é apagada, apenas cancelada, mantendo o histórico
-- Validação de dados com mensagens ao usuário (nome, CPF com 11 números, telefone com 10 ou 11 números, objetivo e plano)
+- Validação de dados com mensagens ao usuário: CPF com 11 números e sem repetição, telefone (opcional) com 10 ou 11 números, objetivo, plano e instrutor obrigatórios
+
 
 ## Conceitos de POO aplicados
 
@@ -24,7 +26,7 @@ Praticar Programação Orientada a Objetos com uma aplicação funcional, com in
 - **Herança:** Aluno e Instrutor herdam de Pessoa
 - **Polimorfismo:** ObterResumo() tem um comportamento diferente em cada subclasse
 - **Classe abstrata:** Pessoa
-- **Composição:** uma Matricula é formada por um Aluno e um Plano
+- **Composição:** uma Matricula é formada por um Aluno e um Plano, e um Aluno tem um Instrutor
 - **Coleções:** `List<Aluno>` e `List<Matricula>`
 - **Tratamento de exceções:** try/catch com ArgumentException
 
@@ -38,4 +40,4 @@ Praticar Programação Orientada a Objetos com uma aplicação funcional, com in
 ## Observações
 
 - Os dados ficam guardados em memória (listas), por isso são perdidos ao fechar o programa. Não foi utilizado banco de dados.
-- A classe Instrutor já está modelada (herança e polimorfismo), mas ainda não possui tela no sistema.
+- Os planos e os instrutores são fixos, criados pelo próprio sistema. Não há tela de cadastro para eles.
