@@ -22,5 +22,10 @@
         {
             return "Instrutor: " + Nome + " | Especialidade: " + Especialidade;
         }
+
+        public override string ToString()
+        {
+            return Nome + " (" + Especialidade + ")";
+        }
     }
 }

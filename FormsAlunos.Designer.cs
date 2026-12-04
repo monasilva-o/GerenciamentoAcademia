@@ -44,6 +44,8 @@
             btnListar = new Button();
             label5 = new Label();
             cmbPlano = new ComboBox();
+            label6 = new Label();
+            cmbInstrutor = new ComboBox();
             SuspendLayout();
             // 
             // label1
@@ -59,7 +61,7 @@
             // 
             txtNome.Location = new Point(99, 6);
             txtNome.Name = "txtNome";
-            txtNome.Size = new Size(189, 27);
+            txtNome.Size = new Size(284, 27);
             txtNome.TabIndex = 1;
             // 
             // label2
@@ -84,19 +86,19 @@
             // 
             txtCpf.Location = new Point(99, 39);
             txtCpf.Name = "txtCpf";
-            txtCpf.Size = new Size(189, 27);
+            txtCpf.Size = new Size(284, 27);
             txtCpf.TabIndex = 4;
             // 
             // txtTelefone
             // 
             txtTelefone.Location = new Point(99, 72);
             txtTelefone.Name = "txtTelefone";
-            txtTelefone.Size = new Size(189, 27);
+            txtTelefone.Size = new Size(284, 27);
             txtTelefone.TabIndex = 5;
             // 
             // btnCadastrar
             // 
-            btnCadastrar.Location = new Point(12, 206);
+            btnCadastrar.Location = new Point(30, 233);
             btnCadastrar.Name = "btnCadastrar";
             btnCadastrar.Size = new Size(94, 29);
             btnCadastrar.TabIndex = 8;
@@ -106,7 +108,7 @@
             // 
             // btnAlterar
             // 
-            btnAlterar.Location = new Point(130, 206);
+            btnAlterar.Location = new Point(148, 233);
             btnAlterar.Name = "btnAlterar";
             btnAlterar.Size = new Size(94, 29);
             btnAlterar.TabIndex = 9;
@@ -116,7 +118,7 @@
             // 
             // btnExcluir
             // 
-            btnExcluir.Location = new Point(12, 257);
+            btnExcluir.Location = new Point(30, 284);
             btnExcluir.Name = "btnExcluir";
             btnExcluir.Size = new Size(94, 29);
             btnExcluir.TabIndex = 10;
@@ -126,7 +128,7 @@
             // 
             // button4
             // 
-            button4.Location = new Point(130, 257);
+            button4.Location = new Point(148, 284);
             button4.Name = "button4";
             button4.Size = new Size(94, 29);
             button4.TabIndex = 11;
@@ -148,7 +150,7 @@
             // 
             lstAlunos.FormattingEnabled = true;
             lstAlunos.HorizontalScrollbar = true;
-            lstAlunos.Location = new Point(335, 9);
+            lstAlunos.Location = new Point(477, 12);
             lstAlunos.Name = "lstAlunos";
             lstAlunos.Size = new Size(461, 264);
             lstAlunos.TabIndex = 12;
@@ -158,15 +160,15 @@
             // 
             cmbObjetivo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbObjetivo.FormattingEnabled = true;
-            cmbObjetivo.Items.AddRange(new object[] { "Emagrecimento", "Hipertrofia", "Aeróbico", "Condicionamento físico", "Mobilidade", "Reabilitação" });
+            cmbObjetivo.Items.AddRange(new object[] { "Aeróbico", "Condicionamento físico", "Emagrecimento", "Hipertrofia", "Mobilidade", "Reabilitação" });
             cmbObjetivo.Location = new Point(99, 110);
             cmbObjetivo.Name = "cmbObjetivo";
-            cmbObjetivo.Size = new Size(189, 28);
+            cmbObjetivo.Size = new Size(284, 28);
             cmbObjetivo.TabIndex = 7;
             // 
             // btnListar
             // 
-            btnListar.Location = new Point(42, 310);
+            btnListar.Location = new Point(60, 337);
             btnListar.Name = "btnListar";
             btnListar.Size = new Size(144, 29);
             btnListar.TabIndex = 13;
@@ -189,14 +191,34 @@
             cmbPlano.FormattingEnabled = true;
             cmbPlano.Location = new Point(99, 146);
             cmbPlano.Name = "cmbPlano";
-            cmbPlano.Size = new Size(189, 28);
+            cmbPlano.Size = new Size(284, 28);
             cmbPlano.TabIndex = 15;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(12, 185);
+            label6.Name = "label6";
+            label6.Size = new Size(67, 20);
+            label6.TabIndex = 16;
+            label6.Text = "Instrutor:";
+            // 
+            // cmbInstrutor
+            // 
+            cmbInstrutor.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbInstrutor.FormattingEnabled = true;
+            cmbInstrutor.Location = new Point(99, 182);
+            cmbInstrutor.Name = "cmbInstrutor";
+            cmbInstrutor.Size = new Size(284, 28);
+            cmbInstrutor.TabIndex = 17;
             // 
             // FormsAlunos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(808, 516);
+            ClientSize = new Size(950, 544);
+            Controls.Add(cmbInstrutor);
+            Controls.Add(label6);
             Controls.Add(cmbPlano);
             Controls.Add(label5);
             Controls.Add(btnListar);
@@ -237,5 +259,7 @@
         private Button btnListar;
         private Label label5;
         private ComboBox cmbPlano;
+        private Label label6;
+        private ComboBox cmbInstrutor;
     }
 }

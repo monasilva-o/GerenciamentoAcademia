@@ -22,6 +22,15 @@ namespace GerenciamentoAcademia
             cmbPlano.Items.Add(new Plano("Mensal", 99.90m));
             cmbPlano.Items.Add(new Plano("Trimestral", 269.90m));
             cmbPlano.Items.Add(new Plano("Anual", 899.90m));
+            // instrutores da academia (nomes de exemplo)
+            // um instrutor especializado em cada objetivo (nomes e especialidades em ordem alfabética)
+            cmbInstrutor.Items.Add(new Instrutor("Ana Ribeiro", "11111111111", "35999990001", "Aeróbico"));
+            cmbInstrutor.Items.Add(new Instrutor("Bruno Carvalho", "22222222222", "35999990002", "Condicionamento físico"));
+            cmbInstrutor.Items.Add(new Instrutor("Carla Mendes", "33333333333", "35999990003", "Emagrecimento"));
+            cmbInstrutor.Items.Add(new Instrutor("Diego Martins", "44444444444", "35999990004", "Hipertrofia"));
+            cmbInstrutor.Items.Add(new Instrutor("Elisa Barbosa", "55555555555", "35999990005", "Mobilidade"));
+            cmbInstrutor.Items.Add(new Instrutor("Fábio Nogueira", "66666666666", "35999990006", "Reabilitação"));
+
         }
 
         //Aqui apaga o que está escrito nas caixas de texto
@@ -32,6 +41,7 @@ namespace GerenciamentoAcademia
             txtTelefone.Clear();
             cmbObjetivo.SelectedIndex = -1; // -1 = nenhuma opção escolhida
             cmbPlano.SelectedIndex = -1;
+            cmbInstrutor.SelectedIndex = -1;
             txtNome.Focus(); //para o cursor voltar pro Nome
         }
 
@@ -46,7 +56,8 @@ namespace GerenciamentoAcademia
                 Matricula? matricula = _matriculas.FirstOrDefault(m => m.Aluno == aluno);
                 string plano = matricula != null ? matricula.Plano.Nome : "Sem plano";
 
-                lstAlunos.Items.Add(aluno.ObterResumo() + " | Plano: " + plano);
+                string instrutor = aluno.Instrutor != null ? aluno.Instrutor.Nome : "Sem instrutor";
+                lstAlunos.Items.Add(aluno.ObterResumo() + " | Plano: " + plano + " | Instrutor: " + instrutor);
             }
         }
 
@@ -73,6 +84,11 @@ namespace GerenciamentoAcademia
                 // pega o plano escolhido e cria a matrícula ligando o aluno ao plano
                 Plano plano = (Plano)cmbPlano.SelectedItem;
                 Matricula matricula = new Matricula(novo, plano);
+
+                // o instrutor também é obrigatório
+                if (cmbInstrutor.SelectedItem == null)
+                    throw new ArgumentException("Selecione um instrutor para o aluno.");
+                novo.Instrutor = (Instrutor)cmbInstrutor.SelectedItem;
 
                 _alunos.Add(novo);
                 _matriculas.Add(matricula);
@@ -113,6 +129,7 @@ namespace GerenciamentoAcademia
             Matricula? matricula = _matriculas.FirstOrDefault(m => m.Aluno == selecionado);
             if (matricula != null)
                 cmbPlano.SelectedItem = matricula.Plano;
+            cmbInstrutor.SelectedItem = selecionado.Instrutor;
         }
 
         private void btnExcluir_Click(object sender, EventArgs e)
@@ -159,6 +176,10 @@ namespace GerenciamentoAcademia
                 //pega o aluno que está selecionado na lista
                 Aluno selecionado = _alunos[lstAlunos.SelectedIndex];
 
+                // não deixa trocar o CPF por um que já pertence a outro aluno
+                if (_alunos.Any(a => a != selecionado && a.Cpf == txtCpf.Text))
+                    throw new ArgumentException("Já existe outro aluno com este CPF.");
+
                 //atualiza os dados do aluno, pelos novos que estão nas caixas
                 //os sets que criei antes validam se os campos estão vazios e mostra o erro.
                 selecionado.Nome = txtNome.Text;
@@ -169,6 +190,8 @@ namespace GerenciamentoAcademia
                 Matricula? matricula = _matriculas.FirstOrDefault(m => m.Aluno == selecionado);
                 if (matricula != null && cmbPlano.SelectedItem != null)
                     matricula.Plano = (Plano)cmbPlano.SelectedItem;
+                if (cmbInstrutor.SelectedItem != null)
+                    selecionado.Instrutor = (Instrutor)cmbInstrutor.SelectedItem;
 
                 AtualizarLista();
                 LimparCampos();

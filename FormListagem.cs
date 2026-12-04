@@ -23,8 +23,8 @@ namespace GerenciamentoAcademia
             dgvAlunos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
             // opções do filtro
-            cmbFiltro.Items.AddRange(new object[] { "Todos", "Emagrecimento",
-                "Hipertrofia", "Aeróbico", "Condicionamento físico",
+            cmbFiltro.Items.AddRange(new object[] { "Todos", "Aeróbico",
+                "Condicionamento físico", "Emagrecimento", "Hipertrofia",
                 "Mobilidade", "Reabilitação" });
             cmbFiltro.SelectedIndex = 0; // começa em "Todos"
 

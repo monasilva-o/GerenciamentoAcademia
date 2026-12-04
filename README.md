@@ -9,7 +9,7 @@ Praticar Programação Orientada a Objetos com uma aplicação funcional, com in
 ## Principais funcionalidades
 
 - Cadastro de alunos (nome, CPF, telefone e objetivo)
-- Objetivo escolhido em uma lista padrão: Emagrecimento, Hipertrofia, Aeróbico, Condicionamento físico, Mobilidade e Reabilitação
+- Objetivo escolhido em uma lista padrão: Aeróbico, Condicionamento físico, Emagrecimento, Hipertrofia, Mobilidade e Reabilitação
 - Escolha do plano (Mensal, Trimestral ou Anual): ao cadastrar, o sistema cria a matrícula do aluno
 - Consulta dos alunos cadastrados em uma lista, com o plano de cada um
 - Tela de listagem em tabela, com filtro e ordenação por objetivo

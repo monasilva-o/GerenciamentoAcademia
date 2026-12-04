@@ -16,6 +16,14 @@
             }
         }
 
+        private Instrutor? _instrutor;
+
+        public Instrutor? Instrutor
+        {
+            get { return _instrutor; }
+            set { _instrutor = value; }
+        }
+
         //: base() chama o construtor de Pessoa que preenche nome, cpf e tel
         public Aluno(string nome, string cpf, string telefone, string objetivo)
             : base(nome, cpf, telefone)
