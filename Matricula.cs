@@ -17,7 +17,7 @@ namespace GerenciamentoAcademia
             set
             {
                 if (value == null)
-                    throw new ArgumentException("Selecione a matricula referente a este aluno..");
+                    throw new ArgumentException("Selecione o aluno referente a esta matrícula.");
                 _aluno = value;
             }
         }

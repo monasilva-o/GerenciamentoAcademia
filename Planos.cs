@@ -25,7 +25,7 @@ namespace GerenciamentoAcademia
             set
             {
                 if (value <= 0)
-                    throw new ArgumentException("O valoe do plano deve ser maior que zero.");
+                    throw new ArgumentException("O valor do plano deve ser maior que zero.");
                 _valor = value;
             }
         }

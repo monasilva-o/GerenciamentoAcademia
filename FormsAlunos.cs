@@ -24,7 +24,7 @@ namespace GerenciamentoAcademia
             txtNome.Clear();
             txtCpf.Clear();
             txtTelefone.Clear();
-            txtObjetivo.Clear();
+            cmbObjetivo.SelectedIndex = -1; // -1 = nenhuma opção escolhida
             txtNome.Focus(); //para o cursor voltar pro Nome
         }
 
@@ -53,7 +53,7 @@ namespace GerenciamentoAcademia
                 //Cria o aluno, se cpf ou nome estiverem vazios
                 //aparece o erro que cai no catch 
                 Aluno novo = new Aluno(txtNome.Text, txtCpf.Text,
-                    txtTelefone.Text, txtObjetivo.Text);
+                    txtTelefone.Text, cmbObjetivo.Text);
 
                 _alunos.Add(novo); //armazena na lsta
                 AtualizarLista(); //exibe na tela
@@ -88,7 +88,7 @@ namespace GerenciamentoAcademia
             txtNome.Text = selecionado.Nome;
             txtCpf.Text = selecionado.Cpf;
             txtTelefone.Text = selecionado.Telefone;
-            txtObjetivo.Text = selecionado.Objetivo;
+            cmbObjetivo.Text = selecionado.Objetivo;
         }
 
         private void btnExcluir_Click(object sender, EventArgs e)
@@ -133,7 +133,7 @@ namespace GerenciamentoAcademia
                 selecionado.Nome = txtNome.Text;
                 selecionado.Cpf = txtCpf.Text;
                 selecionado.Telefone = txtTelefone.Text;
-                selecionado.Objetivo = txtObjetivo.Text;
+                selecionado.Objetivo = cmbObjetivo.Text;
 
                 AtualizarLista();
                 LimparCampos();
@@ -144,6 +144,13 @@ namespace GerenciamentoAcademia
             {
                 MessageBox.Show(ex.Message, "Dados inválidos");
             }
+        }
+
+        private void btnListar_Click(object sender, EventArgs e)
+        {
+            // abre a tela de listagem e envia a lista de alunos para ela
+            FormListagem tela = new FormListagem(_alunos);
+            tela.ShowDialog(); // trava a tela de trás até fechar esta
         }
     }
 }

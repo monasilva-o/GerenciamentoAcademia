@@ -8,7 +8,12 @@
         public string Objetivo
         {
             get { return _objetivo; }
-            set { _objetivo = value; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Selecione um objetivo para o aluno.");
+                _objetivo = value;
+            }
         }
 
         //: base() chama o construtor de Pessoa que preenche nome, cpf e tel

@@ -39,8 +39,9 @@
             btnExcluir = new Button();
             button4 = new Button();
             label4 = new Label();
-            txtObjetivo = new TextBox();
             lstAlunos = new ListBox();
+            cmbObjetivo = new ComboBox();
+            btnListar = new Button();
             SuspendLayout();
             // 
             // label1
@@ -141,13 +142,6 @@
             label4.Text = "Objetivo:";
             label4.Click += label4_Click;
             // 
-            // txtObjetivo
-            // 
-            txtObjetivo.Location = new Point(99, 110);
-            txtObjetivo.Name = "txtObjetivo";
-            txtObjetivo.Size = new Size(125, 27);
-            txtObjetivo.TabIndex = 7;
-            // 
             // lstAlunos
             // 
             lstAlunos.FormattingEnabled = true;
@@ -157,13 +151,34 @@
             lstAlunos.TabIndex = 12;
             lstAlunos.SelectedIndexChanged += lstAlunos_SelectedIndexChanged;
             // 
+            // cmbObjetivo
+            // 
+            cmbObjetivo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbObjetivo.FormattingEnabled = true;
+            cmbObjetivo.Items.AddRange(new object[] { "Emagrecimento", "Hipertrofia", "Aeróbico", "Condicionamento físico", "Mobilidade", "Reabilitação" });
+            cmbObjetivo.Location = new Point(99, 110);
+            cmbObjetivo.Name = "cmbObjetivo";
+            cmbObjetivo.Size = new Size(125, 28);
+            cmbObjetivo.TabIndex = 7;
+            // 
+            // btnListar
+            // 
+            btnListar.Location = new Point(42, 275);
+            btnListar.Name = "btnListar";
+            btnListar.Size = new Size(144, 29);
+            btnListar.TabIndex = 13;
+            btnListar.Text = "Listar Alunos";
+            btnListar.UseVisualStyleBackColor = true;
+            btnListar.Click += btnListar_Click;
+            // 
             // FormsAlunos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(575, 453);
+            ClientSize = new Size(613, 473);
+            Controls.Add(btnListar);
+            Controls.Add(cmbObjetivo);
             Controls.Add(lstAlunos);
-            Controls.Add(txtObjetivo);
             Controls.Add(label4);
             Controls.Add(button4);
             Controls.Add(btnExcluir);
@@ -194,7 +209,8 @@
         private Button btnExcluir;
         private Button button4;
         private Label label4;
-        private TextBox txtObjetivo;
         private ListBox lstAlunos;
+        private ComboBox cmbObjetivo;
+        private Button btnListar;
     }
 }
