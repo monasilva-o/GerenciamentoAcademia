@@ -1,4 +1,4 @@
-\# Gerenciamento de Academia
+# Gerenciamento de Academia
 
 
 
@@ -6,49 +6,49 @@ Sistema em C# (Windows Forms) para gerenciar alunos de uma academia, feito como 
 
 
 
-\## Objetivo
+## Objetivo
 
 Praticar Programação Orientada a Objetos com uma aplicação funcional, com interface gráfica e cadastro de informações.
 
 
 
-\## Principais funcionalidades
+## Principais funcionalidades
 
-\- Cadastro de alunos (nome, CPF, telefone e objetivo)
+- Cadastro de alunos (nome, CPF, telefone e objetivo)
 
-\- Consulta dos alunos em uma lista
+- Consulta dos alunos em uma lista
 
-\- Alteração e exclusão de alunos (com confirmação)
+- Alteração e exclusão de alunos (com confirmação)
 
-\- Validação de dados com mensagens ao usuário
-
-
-
-\## Conceitos de POO aplicados
-
-\- Classes e objetos: Pessoa, Aluno, Instrutor, Plano e Matricula
-
-\- Encapsulamento: atributos privados com propriedades
-
-\- Herança: Aluno e Instrutor herdam de Pessoa
-
-\- Polimorfismo: ObterResumo() muda em cada subclasse
-
-\- Classe abstrata: Pessoa
-
-\- Coleções: List<Aluno>
-
-\- Tratamento de exceções: try/catch com ArgumentException
+- Validação de dados com mensagens ao usuário
 
 
 
-\## Como executar
+## Conceitos de POO aplicados
 
-1\. Instale o Visual Studio com a carga "Desenvolvimento para desktop com .NET" e o SDK do .NET 11.
+- Classes e objetos: Pessoa, Aluno, Instrutor, Plano e Matricula
 
-2\. Clone o repositório: `git clone https://github.com/monasilva-o/GerenciamentoAcademia.git`
+- Encapsulamento: atributos privados com propriedades
 
-3\. Abra o arquivo GerenciamentoAcademia.slnx no Visual Studio.
+- Herança: Aluno e Instrutor herdam de Pessoa
 
-4\. Aperte F5 para executar.
+- Polimorfismo: ObterResumo() muda em cada subclasse
+
+- Classe abstrata: Pessoa
+
+- Coleções: `List<Aluno>`
+
+- Tratamento de exceções: try/catch com ArgumentException
+
+
+
+## Como executar
+
+1. Instale o Visual Studio com a carga "Desenvolvimento para desktop com .NET" e o SDK do .NET 11.
+
+2. Clone o repositório: `git clone https://github.com/monasilva-o/GerenciamentoAcademia.git`
+
+3. Abra o arquivo GerenciamentoAcademia.slnx no Visual Studio.
+
+4. Aperte F5 para executar.
 
