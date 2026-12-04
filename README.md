@@ -15,7 +15,7 @@ Praticar Programação Orientada a Objetos com uma aplicação funcional, com in
 - Tela de listagem em tabela, com filtro e ordenação por objetivo
 - Alteração dos dados do aluno e do plano
 - Exclusão de alunos com confirmação: a matrícula não é apagada, apenas cancelada, mantendo o histórico
-- Validação de dados com mensagens ao usuário
+- Validação de dados com mensagens ao usuário (nome, CPF com 11 números, telefone com 10 ou 11 números, objetivo e plano)
 
 ## Conceitos de POO aplicados
 

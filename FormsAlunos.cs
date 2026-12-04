@@ -61,6 +61,9 @@ namespace GerenciamentoAcademia
             //com isso nao precisa fechar o programa, ele continua com o tratamento de erros
             try
             {
+                // não deixa cadastrar dois alunos com o mesmo CPF
+                if (_alunos.Any(a => a.Cpf == txtCpf.Text))
+                    throw new ArgumentException("Já existe um aluno cadastrado com este CPF.");
                 Aluno novo = new Aluno(txtNome.Text, txtCpf.Text,
                     txtTelefone.Text, cmbObjetivo.Text);
                 // se nenhum plano foi escolhido, avisa o usuário
