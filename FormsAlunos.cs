@@ -13,9 +13,15 @@ namespace GerenciamentoAcademia
         //Lista para guardar os alunos cadastrados
         //coloca Aluno entre <> pra dizer que só entram objetos do tipo aluno
         private List<Aluno> _alunos = new List<Aluno>();
+        private List<Matricula> _matriculas = new List<Matricula>();
         public FormsAlunos()
         {
             InitializeComponent();
+            lstAlunos.HorizontalScrollbar = true; // barra de rolagem lateral na lista
+            // planos da academia (objetos da classe Plano; o "m" indica número decimal)
+            cmbPlano.Items.Add(new Plano("Mensal", 99.90m));
+            cmbPlano.Items.Add(new Plano("Trimestral", 269.90m));
+            cmbPlano.Items.Add(new Plano("Anual", 899.90m));
         }
 
         //Aqui apaga o que está escrito nas caixas de texto
@@ -25,6 +31,7 @@ namespace GerenciamentoAcademia
             txtCpf.Clear();
             txtTelefone.Clear();
             cmbObjetivo.SelectedIndex = -1; // -1 = nenhuma opção escolhida
+            cmbPlano.SelectedIndex = -1;
             txtNome.Focus(); //para o cursor voltar pro Nome
         }
 
@@ -35,7 +42,11 @@ namespace GerenciamentoAcademia
             lstAlunos.Items.Clear();
             foreach (Aluno aluno in _alunos)
             {
-                lstAlunos.Items.Add(aluno.ObterResumo());
+                // procura a matrícula deste aluno para descobrir o plano dele
+                Matricula? matricula = _matriculas.FirstOrDefault(m => m.Aluno == aluno);
+                string plano = matricula != null ? matricula.Plano.Nome : "Sem plano";
+
+                lstAlunos.Items.Add(aluno.ObterResumo() + " | Plano: " + plano);
             }
         }
 
@@ -50,14 +61,20 @@ namespace GerenciamentoAcademia
             //com isso nao precisa fechar o programa, ele continua com o tratamento de erros
             try
             {
-                //Cria o aluno, se cpf ou nome estiverem vazios
-                //aparece o erro que cai no catch 
                 Aluno novo = new Aluno(txtNome.Text, txtCpf.Text,
                     txtTelefone.Text, cmbObjetivo.Text);
+                // se nenhum plano foi escolhido, avisa o usuário
+                if (cmbPlano.SelectedItem == null)
+                    throw new ArgumentException("Selecione um plano para o aluno.");
 
-                _alunos.Add(novo); //armazena na lsta
-                AtualizarLista(); //exibe na tela
-                LimparCampos(); //limpa os campos 
+                // pega o plano escolhido e cria a matrícula ligando o aluno ao plano
+                Plano plano = (Plano)cmbPlano.SelectedItem;
+                Matricula matricula = new Matricula(novo, plano);
+
+                _alunos.Add(novo);
+                _matriculas.Add(matricula);
+                AtualizarLista();
+                LimparCampos();
 
                 MessageBox.Show("Aluno cadastrado com sucesso!");
             }
@@ -89,6 +106,10 @@ namespace GerenciamentoAcademia
             txtCpf.Text = selecionado.Cpf;
             txtTelefone.Text = selecionado.Telefone;
             cmbObjetivo.Text = selecionado.Objetivo;
+            // mostra o plano do aluno selecionado
+            Matricula? matricula = _matriculas.FirstOrDefault(m => m.Aluno == selecionado);
+            if (matricula != null)
+                cmbPlano.SelectedItem = matricula.Plano;
         }
 
         private void btnExcluir_Click(object sender, EventArgs e)
@@ -109,7 +130,14 @@ namespace GerenciamentoAcademia
 
             if (resposta == DialogResult.Yes)
             {
-                _alunos.RemoveAt(lstAlunos.SelectedIndex); //para remover da lista
+                Aluno removido = _alunos[lstAlunos.SelectedIndex];
+
+                // não apaga a matrícula: só cancela e guarda o histórico (método Cancelar da classe Matricula)
+                Matricula? matricula = _matriculas.FirstOrDefault(m => m.Aluno == removido);
+                if (matricula != null)
+                    matricula.Cancelar();
+
+                _alunos.RemoveAt(lstAlunos.SelectedIndex);
                 AtualizarLista(); //atualiza a tela
                 LimparCampos(); //limpa os campos
             }
@@ -134,6 +162,10 @@ namespace GerenciamentoAcademia
                 selecionado.Cpf = txtCpf.Text;
                 selecionado.Telefone = txtTelefone.Text;
                 selecionado.Objetivo = cmbObjetivo.Text;
+                // atualiza também o plano da matrícula desse aluno
+                Matricula? matricula = _matriculas.FirstOrDefault(m => m.Aluno == selecionado);
+                if (matricula != null && cmbPlano.SelectedItem != null)
+                    matricula.Plano = (Plano)cmbPlano.SelectedItem;
 
                 AtualizarLista();
                 LimparCampos();
